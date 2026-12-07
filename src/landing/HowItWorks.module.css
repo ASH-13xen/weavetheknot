@@ -1,0 +1,478 @@
+/* How it works: three knots on one red thread. */
+
+.section {
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 660px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/*
+ * Three equal columns. The thread runs across the middle row; the knots sit on it, one in the
+ * middle of each column. Steps 1 and 3 hang above the thread, step 2 below it.
+ */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  margin-top: clamp(44px, 5vw, 72px);
+}
+
+.thread {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: #b8142f;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.knot {
+  grid-row: 2;
+  place-self: center;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #a3102a;
+  box-shadow: 0 0 0 6px #ffffff;
+  color: #ffffff;
+  font-family: var(--font-serif), serif;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
+.k1 {
+  grid-column: 1;
+}
+
+.k2 {
+  grid-column: 2;
+}
+
+.k3 {
+  grid-column: 3;
+}
+
+.card {
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(300px, 100% - 16px);
+  padding: 18px 20px 20px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #f0dcd8;
+  box-shadow: 0 24px 50px -32px rgba(90, 10, 25, 0.45);
+}
+
+.card h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #5e4246;
+}
+
+.c1 {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: 4px;
+}
+
+.c2 {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
+  margin-top: 4px;
+}
+
+.c3 {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: 4px;
+}
+
+/* Step 1: three designs, fanned. */
+.fan {
+  position: relative;
+  height: 96px;
+}
+
+.fan img {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 50px;
+  height: 86px;
+  border-radius: 7px;
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.5);
+}
+
+.fan img:nth-child(1) {
+  translate: -110% 0;
+  rotate: -12deg;
+}
+
+.fan img:nth-child(2) {
+  translate: 10% 0;
+  rotate: 12deg;
+}
+
+.fan img:nth-child(3) {
+  top: 0;
+  width: 54px;
+  height: 94px;
+  translate: -50% 0;
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* Step 2: the functions. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.chips li:nth-child(1) {
+  background: #fdf3e0;
+}
+
+.chips li:nth-child(2) {
+  background: #e9f3ea;
+}
+
+.chips li:nth-child(3) {
+  background: #f4e8f6;
+}
+
+.chips li:nth-child(4) {
+  background: #a3102a;
+  color: #ffffff;
+}
+
+.chips li:nth-child(5) {
+  background: #f2ece8;
+}
+
+/* Step 3: the invite, as it lands in a WhatsApp chat. */
+.chat {
+  height: 96px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #efe7df radial-gradient(rgba(120, 80, 60, 0.12) 1px, transparent 1.5px) 0 0 / 18px 18px;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  width: 190px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 10px 10px 10px 2px;
+  background: #ffffff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+.previewTop {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  background: #a3102a;
+  color: #f6dfb5;
+  font-family: var(--font-serif), serif;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.previewText {
+  padding: 5px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* The link at the end of the thread. */
+.end {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 14px 26px 14px 18px;
+  border-radius: 999px;
+  background: #2b1216;
+  color: #ffffff;
+  font-size: 18px;
+  box-shadow: 0 20px 40px -24px rgba(43, 18, 22, 0.8);
+}
+
+.link b {
+  color: #ffc9c1;
+  font-weight: 600;
+}
+
+.linkIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #a3102a;
+}
+
+.linkIcon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.caret {
+  width: 2px;
+  height: 22px;
+  background: #ffc9c1;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.endNote {
+  position: absolute;
+  left: calc(50% + 230px);
+  top: -6px;
+  rotate: -3deg;
+}
+
+/* ── Coming into view: the thread draws itself, the knots tie, the cards land ── */
+
+.thread path {
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset 2.8s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+.knot,
+.card {
+  transition:
+    opacity 0.6s ease,
+    scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+    translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.k1,
+.c1 {
+  transition-delay: 0.8s;
+}
+
+.k2,
+.c2 {
+  transition-delay: 1.3s;
+}
+
+.k3,
+.c3 {
+  transition-delay: 1.8s;
+}
+
+html[data-reveal] .board:not([data-shown]) .thread path {
+  stroke-dashoffset: 1;
+}
+
+html[data-reveal] .board:not([data-shown]) .knot {
+  opacity: 0;
+  scale: 0.4;
+}
+
+html[data-reveal] .board:not([data-shown]) .card {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+
+  html[data-reveal] .board:not([data-shown]) .thread path {
+    stroke-dashoffset: 0;
+  }
+
+  html[data-reveal] .board:not([data-shown]) .knot,
+  html[data-reveal] .board:not([data-shown]) .card {
+    opacity: 1;
+    scale: none;
+    translate: none;
+  }
+}
+
+/*
+ * ── Narrow screens: one column, the thread running down the middle ──
+ * A wavy red thread starts at the first knot and runs behind the cards down into the link. Each
+ * knot sits on the thread, on the top edge of its card.
+ */
+
+@media (max-width: 860px) {
+  .board {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .board::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    bottom: calc(-1 * clamp(40px, 5vw, 64px));
+    width: 24px;
+    translate: -50% 0;
+    background: #b8142f;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 96'%3E%3Cpath d='M12 -48C2 -32 2 -16 12 0C22 16 22 32 12 48C2 64 2 80 12 96C22 112 22 128 12 144' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")
+      50% 0 / 24px 96px repeat-y;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 96'%3E%3Cpath d='M12 -48C2 -32 2 -16 12 0C22 16 22 32 12 48C2 64 2 80 12 96C22 112 22 128 12 144' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")
+      50% 0 / 24px 96px repeat-y;
+    clip-path: inset(0);
+    transition: clip-path 2.4s cubic-bezier(0.3, 0, 0.3, 1);
+  }
+
+  html[data-reveal] .board:not([data-shown])::before {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .thread {
+    display: none;
+  }
+
+  .knot {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    place-self: center;
+    margin: 46px 0 -22px;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    grid-column: 1;
+    align-self: stretch;
+    width: 100%;
+    max-width: 420px;
+    margin: 0;
+    padding-top: 34px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .fan,
+  .chat {
+    align-self: stretch;
+  }
+
+  .chips {
+    justify-content: center;
+  }
+
+  .k1 {
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .c1 {
+    grid-row: 2;
+  }
+
+  .k2 {
+    grid-row: 3;
+  }
+
+  .c2 {
+    grid-row: 4;
+  }
+
+  .k3 {
+    grid-row: 5;
+  }
+
+  .c3 {
+    grid-row: 6;
+  }
+
+  .k1,
+  .c1 {
+    transition-delay: 0.3s;
+  }
+
+  .k2,
+  .c2 {
+    transition-delay: 0.9s;
+  }
+
+  .k3,
+  .c3 {
+    transition-delay: 1.5s;
+  }
+
+  .end {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .link {
+    font-size: 15px;
+    padding: 12px 20px 12px 14px;
+  }
+
+  .endNote {
+    position: static;
+    text-align: center;
+  }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  html[data-reveal] .board:not([data-shown])::before {
+    clip-path: inset(0);
+  }
+}

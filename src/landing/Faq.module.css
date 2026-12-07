@@ -1,0 +1,259 @@
+/* FAQ: the title and a WhatsApp card on the left, the questions on the right. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 40px clamp(48px, 7vw, 100px);
+  align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── The red card ── */
+
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border-radius: 24px;
+  background: #a3102a;
+  color: #ffffff;
+  box-shadow: 0 30px 60px -36px rgba(120, 8, 30, 0.75);
+}
+
+.helpTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.helpIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.helpIcon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.helpText {
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.number {
+  font-family: var(--font-serif), serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.helpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 14px;
+}
+
+.helpLinks span {
+  opacity: 0.85;
+}
+
+.helpLinks span a {
+  color: #ffffff;
+}
+
+.helpBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #a3102a;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.helpBtn:hover {
+  background: #fff1ee;
+}
+
+.helpBtn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── The questions ── */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  border-radius: 20px;
+  background: #fcf1ee;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+
+.item[open] {
+  background: #ffffff;
+  border-color: #f0dcd8;
+  box-shadow: 0 24px 50px -34px rgba(90, 10, 25, 0.5);
+}
+
+.item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 70px;
+  padding: 12px 22px 12px 26px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 20px;
+}
+
+.item summary::-webkit-details-marker {
+  display: none;
+}
+
+.item summary:hover,
+.item[open] summary {
+  color: #a3102a;
+}
+
+.item summary:focus-visible {
+  outline: 2px solid #a3102a;
+  outline-offset: 2px;
+}
+
+.plus {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f6e9e6;
+  transition:
+    background-color 0.25s,
+    rotate 0.25s;
+}
+
+.plus svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #a3102a;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.item[open] .plus {
+  background: #a3102a;
+  rotate: 45deg;
+}
+
+.item[open] .plus svg {
+  stroke: #ffffff;
+}
+
+.item p {
+  padding: 0 86px 24px 26px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #5e4246;
+  animation: open 0.3s ease;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item p {
+    animation: none;
+  }
+}
+
+/* ── Narrow screens: title, questions, then the card ── */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .head {
+    order: 1;
+  }
+
+  .list {
+    order: 2;
+  }
+
+  .help {
+    order: 3;
+  }
+
+  .item summary {
+    font-size: 17px;
+    padding-left: 20px;
+  }
+
+  .item p {
+    padding: 0 20px 22px;
+  }
+}

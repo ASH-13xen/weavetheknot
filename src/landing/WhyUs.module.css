@@ -1,0 +1,321 @@
+/* Why a website, on red: the comparison table with our column in white, then the full list. */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.box {
+  position: relative;
+  max-width: 1100px;
+  margin: clamp(36px, 4.5vw, 56px) auto 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  height: 84px;
+  padding: 0 16px 0 0;
+  text-align: left;
+  vertical-align: middle;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.table thead th,
+.table thead td {
+  height: 86px;
+  border-top: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.table thead td {
+  width: 35%;
+}
+
+.table thead th {
+  width: 19%;
+}
+
+.table thead th.us {
+  width: 27%;
+}
+
+.table tbody th {
+  font-size: 17px;
+  font-weight: 600;
+  padding-right: 24px;
+}
+
+.table tbody td {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.table tbody td:not(.us) {
+  white-space: nowrap;
+}
+
+.table tbody td > * {
+  vertical-align: middle;
+}
+
+.text {
+  margin-left: 10px;
+}
+
+.sign {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.no circle {
+  fill: rgba(255, 255, 255, 0.14);
+  stroke: none;
+}
+
+.no path {
+  stroke: rgba(255, 255, 255, 0.7);
+}
+
+.some circle {
+  fill: rgba(255, 214, 140, 0.22);
+  stroke: none;
+}
+
+.some path {
+  stroke: #ffd58a;
+}
+
+.yes {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.6;
+}
+
+.yes circle {
+  fill: #a3102a;
+  stroke: none;
+}
+
+.yes path {
+  stroke: #ffffff;
+}
+
+/* ── Our column: one white strip, rounded at the top and bottom ── */
+
+.table .us {
+  padding: 0 28px;
+  background: #ffffff;
+  border-top-color: #f3e0dc;
+  color: #2b1216;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.table thead .us {
+  border-radius: 28px 28px 0 0;
+  text-align: center;
+}
+
+.table tbody tr:last-child .us {
+  height: 100px;
+  border-radius: 0 0 28px 28px;
+}
+
+.logo {
+  display: inline-block;
+  width: min(190px, 100%);
+  aspect-ratio: 720 / 185;
+  vertical-align: middle;
+  background: #a3102a;
+  -webkit-mask: url("/brand/weave-the-knot-white.png") center / contain no-repeat;
+  mask: url("/brand/weave-the-knot-white.png") center / contain no-repeat;
+}
+
+.short,
+.usNote {
+  display: none;
+}
+
+.aside {
+  position: absolute;
+  left: calc(100% + 22px);
+  top: 46%;
+  white-space: nowrap;
+  rotate: 8deg;
+}
+
+@media (max-width: 1360px) {
+  .aside {
+    display: none;
+  }
+}
+
+/* ── Everything else in every invite ── */
+
+.more {
+  max-width: 1100px;
+  margin: clamp(56px, 6vw, 88px) auto 0;
+}
+
+.moreTitle {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: clamp(26px, 3vw, 38px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 0.2s;
+}
+
+.features li:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tick {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.6;
+}
+
+.tick circle {
+  fill: #ffffff;
+  stroke: none;
+}
+
+.tick path {
+  stroke: #a3102a;
+}
+
+/* ── Narrow screens: the first two columns keep only their marks ── */
+
+@media (max-width: 900px) {
+  .table thead td {
+    width: auto;
+  }
+
+  .table thead th {
+    width: 64px;
+    text-align: center;
+    padding: 0;
+  }
+
+  .table thead th.us {
+    width: 92px;
+    padding: 0 10px;
+  }
+
+  .table tbody td {
+    text-align: center;
+    padding: 0;
+  }
+
+  .table .us {
+    padding: 0 10px;
+  }
+
+  .long,
+  .text {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .usNote {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #ffd6cf;
+  }
+
+  .table tbody th {
+    height: auto;
+    padding: 16px 14px 16px 0;
+    font-size: 15.5px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .table thead th {
+    width: 48px;
+  }
+
+  .table thead th.us {
+    width: 76px;
+  }
+
+  .table .us {
+    padding: 0 8px;
+  }
+
+  /* On phones the list becomes small pills that wrap, so all of it fits in a few lines. */
+  .moreTitle {
+    font-size: 28px;
+  }
+
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .features li {
+    gap: 6px;
+    padding: 6px 11px 6px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+
+  .tick {
+    width: 17px;
+    height: 17px;
+  }
+}

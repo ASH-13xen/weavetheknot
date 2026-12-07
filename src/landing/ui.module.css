@@ -1,0 +1,196 @@
+/*
+ * Shared pieces for the landing page sections, matched to the hero: red #a3102a with a #c41e38
+ * rim, red pen #b8142f, ink #2b1216, soft text #5e4246, lines #f0dcd8, blush #fbe8e4.
+ * The sections take turns: white paper, then red with the same pattern in white.
+ */
+
+/* Everything under the hero sits on one sheet of the same block-print paper as the hero. */
+.page {
+  position: relative;
+  background: #ffffff;
+  color: #2b1216;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("/hero/buti.svg") 50% 0 / 120px repeat;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* A red section: the brand red, with the block-print pattern in white. */
+.red {
+  background: #a3102a;
+  color: #ffffff;
+}
+
+.red::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  -webkit-mask: url("/hero/buti.svg") 50% 0 / 120px repeat;
+  mask: url("/hero/buti.svg") 50% 0 / 120px repeat;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.red > * {
+  position: relative;
+}
+
+.wrap {
+  width: min(1200px, calc(100% - 2 * clamp(20px, 5vw, 60px)));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(76px, 9vw, 128px);
+  scroll-margin-top: 12px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a3102a;
+}
+
+.rule {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.title {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* The handwritten words in a title, in red pen. */
+.hand {
+  font-family: var(--font-hand), cursive;
+  font-weight: 700;
+  font-size: 1.1em;
+  letter-spacing: 0;
+  color: #a3102a;
+}
+
+.lede {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.55;
+  color: #5e4246;
+  text-wrap: pretty;
+}
+
+/* A note scribbled on the page. */
+.note {
+  font-family: var(--font-hand), cursive;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #b8142f;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #a3102a;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 18px 34px -18px rgba(120, 8, 30, 0.7);
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.btn:hover {
+  background: #8c0c22;
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #f2b6ad;
+  outline-offset: 3px;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* On red, the accents turn light. */
+.red .eyebrow,
+.red .hand,
+.red .note {
+  color: #ffd6cf;
+}
+
+.red .lede {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.red .btn {
+  background: #ffffff;
+  color: #a3102a;
+  box-shadow: 0 18px 34px -18px rgba(40, 0, 10, 0.7);
+}
+
+.red .btn:hover {
+  background: #fff1ee;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .page::before {
+    background-size: 96px;
+  }
+
+  .red::before {
+    -webkit-mask-size: 96px;
+    mask-size: 96px;
+  }
+}

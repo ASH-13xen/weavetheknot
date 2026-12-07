@@ -1,0 +1,150 @@
+/* The footer: columns, a thin base line, and the logo in red at the bottom. */
+
+/*
+ * ── Controls: the logo at the bottom of the footer ──
+ *
+ *   --logo-show         block to show it, none to remove it                      (default block)
+ *   --logo-size         its width on computers, in pixels; it never gets wider    (default 520)
+ *                       than the screen, and looks soft past 720, its real size
+ *   --logo-size-mobile  its width on phones, in pixels                           (default 300)
+ */
+
+.footer {
+  --logo-show: block;
+  --logo-size: 520;
+  --logo-size-mobile: 300;
+
+  overflow: hidden;
+  padding-block: clamp(64px, 7vw, 88px) clamp(32px, 4vw, 56px);
+  border-top: 1px solid #f0dcd8;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 40px;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tagline {
+  max-width: 330px;
+  font-family: var(--font-serif), serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15.5px;
+}
+
+.colTitle {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a6a6e;
+}
+
+.col a,
+.legal a {
+  color: #2b1216;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.col a[href]:hover,
+.legal a[href]:hover {
+  color: #a3102a;
+}
+
+.ready {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 22px;
+  background: #fbe8e4;
+}
+
+.readyNote {
+  font-family: var(--font-hand), cursive;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: #a3102a;
+}
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(44px, 5vw, 64px);
+  padding-top: 20px;
+  border-top: 1px solid #f0dcd8;
+  font-size: 13.5px;
+  color: #8a6a6e;
+}
+
+.legal {
+  display: flex;
+  gap: 26px;
+}
+
+.legal a {
+  color: #8a6a6e;
+}
+
+/* The logo is white on clear, so it is used as a stencil and filled with red. */
+.mark {
+  display: var(--logo-show);
+  width: min(var(--logo-size) * 1px, 100% - 2 * clamp(20px, 5vw, 60px));
+  aspect-ratio: 720 / 185;
+  margin: clamp(36px, 4vw, 56px) auto 0;
+  background: #a3102a;
+  -webkit-mask: url("/brand/weave-the-knot-white.png") center / contain no-repeat;
+  mask: url("/brand/weave-the-knot-white.png") center / contain no-repeat;
+}
+
+@media (max-width: 1000px) {
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px 20px;
+  }
+
+  .about,
+  .ready {
+    grid-column: 1 / -1;
+  }
+
+  .tagline {
+    font-size: 26px;
+  }
+
+  .ready {
+    order: 1;
+  }
+
+  .mark {
+    width: min(var(--logo-size-mobile) * 1px, 100% - 40px);
+  }
+}

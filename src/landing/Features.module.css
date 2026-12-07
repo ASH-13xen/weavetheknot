@@ -1,0 +1,1172 @@
+/* Features, on red: a bento grid of fourteen tiles in mixed sizes and colours. */
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.head > .headText + p {
+  max-width: 400px;
+  margin-bottom: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 220px;
+  grid-template-areas:
+    "reveal reveal preview functions"
+    "reveal reveal count functions"
+    "rsvp lang edits edits"
+    "map cal album album"
+    "code travel remind guests";
+  gap: 18px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* ── Tiles ── */
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 26px;
+  color: #2b1216;
+  box-shadow: 0 24px 40px -30px rgba(40, 0, 10, 0.6);
+}
+
+.white {
+  background: #ffffff;
+}
+
+.cream {
+  background: #fff8ef;
+}
+
+.blush {
+  background: #fde9e5;
+}
+
+.gold {
+  background: #fcefd2;
+}
+
+.chat {
+  background: #efe7df radial-gradient(rgba(120, 80, 60, 0.12) 1px, transparent 1.5px) 0 0 / 18px 18px;
+}
+
+.ink {
+  background: #2b1216;
+  color: #ffffff;
+}
+
+.wine {
+  background: #6e0818;
+  color: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 24px 40px -30px rgba(40, 0, 10, 0.6);
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a3102a;
+}
+
+.ink .kicker,
+.wine .kicker {
+  color: #ffb4a8;
+}
+
+.small {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #5e4246;
+}
+
+.ink .small,
+.wine .small {
+  color: #e9d6d3;
+}
+
+.tile h3 {
+  font-family: var(--font-serif), serif;
+  font-weight: 600;
+  line-height: 1.02;
+}
+
+/* ── Tap to open: big, with the phone leaning in from the right ── */
+
+.reveal {
+  grid-area: reveal;
+  justify-content: flex-start;
+  padding: 34px;
+}
+
+.revealText {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 270px;
+}
+
+.reveal h3 {
+  font-size: clamp(36px, 3.2vw, 46px);
+  color: #a3102a;
+}
+
+.revealText > p:last-child {
+  max-width: 250px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #5e4246;
+}
+
+.playing {
+  position: absolute;
+  left: 34px;
+  bottom: 34px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  background: #a3102a;
+  color: #ffffff;
+  font-size: 14px;
+  box-shadow: 0 14px 26px -14px rgba(120, 8, 30, 0.8);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5px;
+  width: 30px;
+  height: 30px;
+  padding-bottom: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.bars i {
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: #a3102a;
+  transform-origin: bottom;
+  animation: bar 0.9s ease-in-out infinite alternate;
+}
+
+.bars i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.bars i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes bar {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.doors {
+  position: absolute;
+  right: 10px;
+  top: 34px;
+  width: 300px;
+  height: auto;
+  rotate: 6deg;
+  transition: rotate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal:hover .doors {
+  rotate: 3deg;
+}
+
+/* ── WhatsApp preview ── */
+
+.preview {
+  grid-area: preview;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 230px;
+  overflow: hidden;
+  border-radius: 12px 12px 12px 3px;
+  background: #ffffff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+.bubbleTop {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  background: #a3102a;
+  color: #f6dfb5;
+  font-family: var(--font-serif), serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.bubbleBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px 8px;
+  font-size: 11.5px;
+}
+
+.bubbleBody span {
+  color: #8a6a6e;
+}
+
+/* ── Every function: tall, the phone rising from the bottom ── */
+
+.functions {
+  grid-area: functions;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.functions h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 28px;
+}
+
+.cards {
+  position: absolute;
+  left: 50%;
+  top: 140px;
+  width: 260px;
+  height: auto;
+  translate: -50% 0;
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.functions:hover .cards {
+  translate: -50% -12px;
+}
+
+/* ── Countdown ── */
+
+.countTile {
+  grid-area: count;
+}
+
+.count {
+  display: flex;
+  gap: 8px;
+}
+
+.count span {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 12px;
+  border: 1px solid #f0dcd8;
+  text-align: center;
+  font-family: var(--font-serif), serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  color: #a3102a;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.count small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a6a6e;
+}
+
+/* ── Smart RSVP ── */
+
+.rsvp {
+  grid-area: rsvp;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 8px 7px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.yesNo,
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.yesNo b,
+.yesNo span {
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.yesNo b {
+  background: #a3102a;
+  color: #ffffff;
+}
+
+.yesNo span {
+  color: #8a6a6e;
+}
+
+.stepper span,
+.stepper b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.stepper span {
+  background: #f6e9e6;
+  color: #a3102a;
+  font-size: 15px;
+}
+
+.stepper b {
+  font-size: 14px;
+}
+
+/* ── Their language ── */
+
+.language {
+  grid-area: lang;
+}
+
+.toggle {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #f6e9e6;
+}
+
+.toggle button {
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #8a6a6e;
+  font:
+    600 13px var(--font-sans),
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.toggle button.hi {
+  font-family: var(--font-deva), serif;
+  font-weight: 400;
+}
+
+.toggle button[aria-pressed="true"] {
+  background: #a3102a;
+  color: #ffffff;
+}
+
+.toggle button:focus-visible {
+  outline: 2px solid #a3102a;
+  outline-offset: 2px;
+}
+
+.namesHi,
+.namesEn {
+  line-height: 1.1;
+  color: #a3102a;
+}
+
+.namesHi {
+  font-family: var(--font-deva), serif;
+  font-size: 34px;
+}
+
+.namesEn {
+  font-family: var(--font-serif), serif;
+  font-size: 36px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ── Live edits: dark, wide ── */
+
+.edits {
+  grid-area: edits;
+  flex-direction: row;
+  align-items: center;
+  gap: 26px;
+  padding: 28px 30px;
+}
+
+.editsText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edits h3 {
+  font-size: clamp(28px, 2.4vw, 34px);
+}
+
+.editsText > p:last-child {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #e9d6d3;
+}
+
+.editsUi {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 226px;
+}
+
+.timeCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #2b1216;
+  font-family: var(--font-serif), serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.times {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.times s {
+  color: #8a6a6e;
+}
+
+.times b {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #a3102a;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.updated {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #4a2a2f;
+  font-size: 13px;
+}
+
+.updated svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #9fe0a8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Directions ── */
+
+.directions {
+  grid-area: map;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 92px;
+  border-radius: 14px;
+}
+
+.route {
+  animation: walk 1.6s linear infinite;
+}
+
+@keyframes walk {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* ── Add to calendar ── */
+
+.calendar {
+  grid-area: cal;
+}
+
+.cal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.date {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 72px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 20px -14px rgba(90, 10, 25, 0.5);
+}
+
+.date small:first-child {
+  align-self: stretch;
+  padding: 4px 0;
+  background: #a3102a;
+  color: #ffffff;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.date b {
+  font-family: var(--font-serif), serif;
+  font-size: 34px;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+  color: #2b1216;
+}
+
+.date small:last-child {
+  padding-bottom: 6px;
+  font-size: 11px;
+  color: #8a6a6e;
+}
+
+.addCal {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #a3102a;
+  color: #a3102a;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Photo albums: wide, on deep red ── */
+
+.album {
+  grid-area: album;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 28px;
+}
+
+.albumText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.album h3 {
+  font-size: clamp(26px, 2.2vw, 32px);
+}
+
+.albumText > p:last-child {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #e9d6d3;
+}
+
+.albums {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, 92px);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.albums li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 76px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.albums svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.albums .haldi {
+  background: linear-gradient(140deg, #f6c445, #e09a1c);
+  color: #5a3500;
+}
+
+.mehendi {
+  background: linear-gradient(140deg, #5d9b6a, #2f6b3e);
+}
+
+.sangeet {
+  background: linear-gradient(140deg, #9a6cc4, #643c8c);
+}
+
+.wedding {
+  background: linear-gradient(140deg, #e2475f, #a3102a);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* ── Private events ── */
+
+.private {
+  grid-area: code;
+}
+
+.code {
+  display: flex;
+  gap: 5px;
+}
+
+.code span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid #a3102a;
+  color: #a3102a;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ── Travel and stay ── */
+
+.travel {
+  grid-area: travel;
+}
+
+.trip {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0 8px;
+  border-radius: 14px;
+  background: #fbf1ee;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trip svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #a3102a;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Reminders ── */
+
+.remind {
+  grid-area: remind;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #2b1216;
+  box-shadow: 0 14px 24px -16px rgba(0, 0, 0, 0.7);
+}
+
+.bell {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #a3102a;
+}
+
+.bell svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.noticeText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  font-size: 12px;
+  color: #5e4246;
+}
+
+.noticeText b {
+  font-size: 13.5px;
+  color: #2b1216;
+}
+
+/* ── Guest list ── */
+
+.guests {
+  grid-area: guests;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f6e9e6;
+  color: #a3102a;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.going,
+.waiting {
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.going {
+  background: #e4f3e6;
+  color: #23733a;
+}
+
+.waiting {
+  background: #f3ece9;
+  color: #8a6a6e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars i,
+  .route {
+    animation: none;
+  }
+}
+
+/* ── Tablets: two columns ── */
+
+@media (max-width: 1080px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(210px, auto);
+    grid-template-areas:
+      "reveal reveal"
+      "reveal reveal"
+      "preview count"
+      "functions rsvp"
+      "functions lang"
+      "edits edits"
+      "map cal"
+      "album album"
+      "code travel"
+      "remind guests";
+  }
+}
+
+/*
+ * ── Phones: two columns of small tiles ──
+ * The wide tiles take the whole row, the rest pair up. The one-line captions are dropped; each
+ * tile's label and picture say what it is.
+ */
+
+@media (max-width: 640px) {
+  .grid {
+    grid-auto-rows: auto;
+    grid-template-areas:
+      "reveal reveal"
+      "functions preview"
+      "functions count"
+      "rsvp rsvp"
+      "lang map"
+      "edits edits"
+      "cal guests"
+      "album album"
+      "code travel"
+      "remind remind";
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .tile {
+    gap: 10px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .small,
+  .revealText > p:last-child,
+  .editsText > p:last-child,
+  .albumText > p:last-child {
+    display: none;
+  }
+
+  /* Tap to open: the phone leans in from the right, cut off by the bottom of the tile. */
+  .reveal {
+    min-height: 270px;
+    padding: 20px;
+  }
+
+  .revealText {
+    max-width: 160px;
+    gap: 8px;
+  }
+
+  .reveal h3 {
+    font-size: 30px;
+  }
+
+  .playing {
+    left: 20px;
+    bottom: 20px;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    font-size: 12.5px;
+  }
+
+  .bars {
+    width: 26px;
+    height: 26px;
+    padding-bottom: 8px;
+  }
+
+  .doors {
+    top: 22px;
+    right: -8px;
+    width: 168px;
+  }
+
+  /* Every function: tall, beside the preview and the countdown. */
+  .functions {
+    min-height: 250px;
+  }
+
+  .functions h3 {
+    font-size: 19px;
+  }
+
+  .cards {
+    top: 104px;
+    width: 150px;
+  }
+
+  .bubbleTop {
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .bubbleBody {
+    padding: 5px 7px 6px;
+    font-size: 9.5px;
+  }
+
+  .count {
+    gap: 4px;
+  }
+
+  .count span {
+    padding: 6px 0;
+    border-radius: 9px;
+    font-size: 21px;
+  }
+
+  .count small {
+    margin-top: 3px;
+    font-size: 7.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .formRow {
+    padding: 6px 6px 6px 12px;
+    font-size: 13px;
+  }
+
+  /* Their language: the switch drops under the label. */
+  .toggle {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .toggle button {
+    padding: 3px 9px;
+    font-size: 12px;
+  }
+
+  .namesHi {
+    font-size: 22px;
+  }
+
+  .namesEn {
+    font-size: 23px;
+  }
+
+  .map {
+    height: 76px;
+    border-radius: 10px;
+  }
+
+  /* Live edits and the albums: the words on top, the picture under them. */
+  .edits,
+  .album {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .editsText,
+  .albumText {
+    gap: 8px;
+  }
+
+  .edits h3,
+  .album h3 {
+    font-size: 24px;
+  }
+
+  .editsUi {
+    width: auto;
+    gap: 8px;
+  }
+
+  .timeCard {
+    padding: 10px 12px;
+    font-size: 18px;
+  }
+
+  .updated {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .albums {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .albums li {
+    height: 60px;
+    padding: 8px;
+    border-radius: 12px;
+    font-size: 11px;
+  }
+
+  .albums svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Add to calendar: the button goes under the date. */
+  .cal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .date {
+    width: 58px;
+    border-radius: 12px;
+  }
+
+  .date small:first-child {
+    font-size: 9.5px;
+  }
+
+  .date b {
+    font-size: 26px;
+  }
+
+  .date small:last-child {
+    font-size: 9.5px;
+  }
+
+  .addCal {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .code {
+    gap: 4px;
+  }
+
+  .code span {
+    height: 34px;
+    border-radius: 8px;
+    border-width: 1.2px;
+    font-size: 13px;
+  }
+
+  .trip {
+    gap: 5px;
+  }
+
+  .trip li {
+    gap: 4px;
+    padding: 8px 0 6px;
+    border-radius: 11px;
+    font-size: 9.5px;
+  }
+
+  .trip svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .list {
+    gap: 7px;
+  }
+
+  .list li {
+    gap: 6px;
+    font-size: 11.5px;
+  }
+
+  .avatar {
+    width: 20px;
+    height: 20px;
+    font-size: 8px;
+  }
+
+  .going,
+  .waiting {
+    min-width: 22px;
+    padding: 1px 6px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,257 @@
+/* The red band at the end, with a wavy top edge and the phone breaking out over it. */
+
+.section {
+  --top: clamp(48px, 6vw, 86px);
+  --wave: clamp(64px, 10.4vw, 150px);
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--top);
+  scroll-margin-top: 0;
+}
+
+/* The red, cut to the wave at the top, with the block-print pattern in white. */
+.red {
+  --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 96C220 30 420 144 720 80C1000 20 1200 108 1440 42V150H0Z'/%3E%3C/svg%3E");
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--top);
+  bottom: 0;
+  background: #a3102a;
+  -webkit-mask:
+    var(--wave-shape) 0 0 / 100% var(--wave) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--wave) - 1px) / 100% 100% no-repeat;
+  mask:
+    var(--wave-shape) 0 0 / 100% var(--wave) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--wave) - 1px) / 100% 100% no-repeat;
+}
+
+.red::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  -webkit-mask: url("/hero/buti.svg") 50% 0 / 120px repeat;
+  mask: url("/hero/buti.svg") 50% 0 / 120px repeat;
+  opacity: 0.12;
+}
+
+/* The bright rim along the wave, and a dotted line just inside it. */
+.edge {
+  position: absolute;
+  left: 0;
+  top: var(--top);
+  display: block;
+  width: 100%;
+  height: var(--wave);
+  overflow: visible;
+  fill: none;
+}
+
+.rim {
+  stroke: #c41e38;
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.dots {
+  stroke: rgba(255, 255, 255, 0.32);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(480px + var(--wave));
+  padding: calc(var(--wave) + clamp(36px, 4vw, 64px)) 0 clamp(64px, 7vw, 100px);
+  color: #ffffff;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-right: calc(clamp(0px, 3vw, 60px) + 320px);
+}
+
+.eyebrow {
+  color: #ffd6cf;
+}
+
+.title {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(44px, 5.9vw, 84px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.hand {
+  display: block;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #ffd6cf;
+}
+
+.text {
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.primary {
+  background: #ffffff;
+  color: #a3102a;
+  box-shadow: 0 20px 40px -20px rgba(40, 0, 10, 0.7);
+}
+
+.primary:hover {
+  background: #fff1ee;
+  transform: translateY(-1px);
+}
+
+.secondary {
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+}
+
+.secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 3px solid #ffd6cf;
+  outline-offset: 3px;
+}
+
+.primary svg,
+.secondary svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.primary svg {
+  transition: transform 0.2s;
+}
+
+.primary:hover svg {
+  transform: translateX(3px);
+}
+
+/* The phone leans out of the band, over the wave and onto the paper above. */
+.phone {
+  position: absolute;
+  right: clamp(0px, 3vw, 60px);
+  top: -30px;
+  width: 300px;
+  rotate: 6deg;
+  filter: drop-shadow(0 40px 50px rgba(40, 0, 10, 0.45));
+  transition: rotate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.phone:hover {
+  rotate: 3deg;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.note {
+  position: absolute;
+  right: calc(clamp(0px, 3vw, 60px) + 300px);
+  top: -64px;
+  rotate: -6deg;
+}
+
+@media (max-width: 1100px) {
+  .note {
+    display: none;
+  }
+}
+
+/* ── Narrow screens: the phone rises from the bottom of the band, under the buttons ── */
+
+@media (max-width: 860px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    padding: calc(var(--wave) + 18px) 0 0;
+  }
+
+  .copy {
+    padding-right: 0;
+  }
+
+  .phone {
+    position: relative;
+    right: auto;
+    top: auto;
+    align-self: center;
+    width: 240px;
+    margin: 44px 0 -150px;
+  }
+
+  .red::before {
+    -webkit-mask-size: 96px;
+    mask-size: 96px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primary,
+  .secondary {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone {
+    transition: none;
+  }
+}

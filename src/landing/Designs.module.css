@@ -1,0 +1,202 @@
+/* Designs: two rows of covers drifting past in opposite directions. */
+
+.section {
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 40px;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2vw, 30px);
+  margin-top: clamp(40px, 5vw, 60px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.row {
+  overflow: hidden;
+}
+
+.track {
+  --gap: clamp(14px, 1.4vw, 20px);
+  display: flex;
+  width: max-content;
+  animation: drift 70s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.rows:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.track ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card keeps its gap on its right, so the two copies join without a seam. */
+.card {
+  flex: none;
+  position: relative;
+  width: clamp(132px, 12.5vw, 180px);
+  aspect-ratio: 660 / 1140;
+  margin-right: var(--gap);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f6e9e6;
+  box-shadow: 0 18px 34px -26px rgba(90, 10, 25, 0.55);
+}
+
+.card figure {
+  margin: 0;
+  height: 100%;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover img {
+  scale: 1.04;
+}
+
+.card figcaption {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.card figcaption b {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card figcaption span {
+  font-size: 11px;
+  color: #8a6a6e;
+}
+
+.hindi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #a3102a;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hindi span {
+  font-family: var(--font-deva), serif;
+  font-size: clamp(28px, 2.4vw, 34px);
+  line-height: 1.2;
+}
+
+.hindi small {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  text-align: center;
+  white-space: pre-line;
+  font-family: var(--font-hand), cursive;
+  font-size: clamp(25px, 2.1vw, 30px);
+  font-weight: 700;
+  line-height: 1;
+  color: #a3102a;
+}
+
+.blush {
+  background: #fbe8e4;
+}
+
+.cream {
+  background: #fdf3e0;
+}
+
+.hint {
+  margin-top: 22px;
+  text-align: right;
+  font-size: 24px;
+  rotate: -1deg;
+}
+
+/* With reduced motion: no drifting. Each row scrolls sideways by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  .row {
+    overflow-x: auto;
+  }
+
+  .track .copy {
+    display: none;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
